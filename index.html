@@ -1,1 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romina Sharifi | Data Analyst</title>
+<meta name="description" content="Portfolio of Romina Sharifi, data analyst with an MSc in Applied Computer Science. SQL, Python, and machine learning projects.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --text: #1d2321;
+    --muted: #5b6662;
+    --line: #e4e1d9;
+    --accent: #0f766e;
+    --accent-soft: #e0f2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121615;
+      --surface: #1a201f;
+      --text: #ecefed;
+      --muted: #a2aca8;
+      --line: #2b3331;
+      --accent: #5eead4;
+      --accent-soft: #17302d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
 
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav .brand { font-weight: 700; color: var(--text); }
+  .nav nav { display: flex; gap: 18px; font-size: 0.95rem; }
+  .nav nav a { color: var(--muted); }
+  .nav nav a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 72px 0 48px; }
+  .hero .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 0.04em; font-size: 0.9rem; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; margin: 8px 0 16px; letter-spacing: -0.02em; }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn.primary:hover { text-decoration: none; opacity: 0.9; }
+  .btn.ghost { color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); text-decoration: none; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -0.01em; }
+  h3 { font-size: 1.1rem; margin: 0; }
+
+  .about p { margin: 0 0 14px; max-width: 700px; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .skill-box h3 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 0.82rem; font-weight: 500; }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  @media (max-width: 480px) { .projects { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .card .tag { font-size: 0.78rem; color: var(--muted); }
+  .card ul { margin: 0; padding-left: 18px; color: var(--text); font-size: 0.95rem; }
+  .card li { margin-bottom: 4px; }
+  .card .links { margin-top: auto; padding-top: 4px; font-size: 0.92rem; font-weight: 600; }
+
+  .job { margin-bottom: 22px; }
+  .job .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
+  .job ul { margin: 0; padding-left: 18px; }
+  .job li { margin-bottom: 4px; }
+
+  .edu p { margin: 0 0 12px; }
+  .edu .meta { color: var(--muted); font-size: 0.92rem; }
+
+  .contact p { margin: 0 0 14px; max-width: 620px; }
+  .contact .btns { margin-top: 8px; }
+
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .stat .num { font-size: 1.9rem; font-weight: 700; color: var(--accent); line-height: 1.1; letter-spacing: -0.02em; }
+  .stat .lbl { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+
+  .cases { display: grid; gap: 18px; }
+  .case { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .case header { margin-bottom: 14px; }
+  .case .tag { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .case dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; }
+  .case dt { font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); padding-top: 2px; }
+  .case dd { margin: 0; font-size: 0.97rem; }
+  .case .links { margin-top: 14px; font-weight: 600; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  @media (max-width: 560px) {
+    .case dl { grid-template-columns: 1fr; gap: 2px; }
+    .case dt { margin-top: 10px; }
+  }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 18px; }
+  @media (max-width: 480px) { .more { grid-template-columns: 1fr; } }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .nav nav { gap: 12px; font-size: 0.88rem; }
+    .hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Romina Sharifi</a>
+    <nav aria-label="Main">
+      <a href="#results">Results</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero" style="border-top:none">
+      <div class="eyebrow">DATA ANALYST &middot; METRO VANCOUVER, BC</div>
+      <h1>I turn messy data into clear answers.</h1>
+      <p class="lead">MSc in Applied Computer Science (GPA 3.80/4.00). I clean and standardize data with SQL and Python, find the patterns in it, and explain the results in plain language.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="Romina_Sharifi_Resume.pdf">Download resume (PDF)</a>
+        <a class="btn ghost" href="https://github.com/rominasharifi">GitHub</a>
+      </div>
+    </section>
+
+
+    <section id="results">
+      <h2>Results at a glance</h2>
+      <div class="stats">
+        <div class="stat"><div class="num">188,533</div><div class="lbl">vehicle listings explored and prepared for a team price-prediction model</div></div>
+        <div class="stat"><div class="num">7,385</div><div class="lbl">ZIP codes scored by a T-SQL growth model, with a data mart, cube, and report</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">automated membership workflows designed and documented</div></div>
+        <div class="stat"><div class="num">2,361</div><div class="lbl">records cleaned in SQL: 5 duplicates removed, 3 missing values recovered</div></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>I am a data analyst who enjoys the unglamorous part of the job: finding duplicates, fixing inconsistent values, and turning scattered records into one dataset people can trust. My hands-on work covers SQL data cleaning and exploratory analysis, machine learning in Python, and process documentation.</p>
+      <p>Alongside my studies I tutored high school math, which taught me to explain technical ideas step by step to people from different backgrounds. I currently build and document automated membership workflows for a non-profit.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-box">
+          <h3>Data analysis</h3>
+          <div class="chips">
+            <span class="chip">Data cleaning</span><span class="chip">Data quality checks</span><span class="chip">Data standardization</span><span class="chip">Exploratory analysis</span><span class="chip">Root-cause analysis</span><span class="chip">Documentation</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Databases and languages</h3>
+          <div class="chips">
+            <span class="chip">SQL (T-SQL, MySQL)</span><span class="chip">CTEs</span><span class="chip">Window functions</span><span class="chip">Dynamic SQL</span><span class="chip">SQL functions</span><span class="chip">Star-schema data modeling</span><span class="chip">Python</span><span class="chip">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Tools</h3>
+          <div class="chips">
+            <span class="chip">Excel (PivotTables, charts)</span><span class="chip">SSRS</span><span class="chip">SSAS</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Jupyter</span><span class="chip">Git and GitHub</span><span class="chip">HubSpot</span><span class="chip">Zapier</span><span class="chip">Make</span><span class="chip">Figma</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected projects</h2>
+      <div class="cases">
+
+        <article class="case">
+          <header>
+            <h3>Vendor Performance Analysis</h3>
+            <div class="tag">Python &middot; SQL &middot; Pandas &middot; Power BI &middot; Inventory and sales data</div>
+          </header>
+          <dl>
+            <dt>Problem</dt><dd>A spirits and wine retailer wanted to know which vendors and brands drive profit, where stock is tied up, and where pricing could improve.</dd>
+            <dt>My role</dt><dd>Built the data pipeline, cleaned the data, ran the analysis and statistical tests, and made the dashboard and report.</dd>
+            <dt>Process</dt><dd>Combined 4 database tables (about 12.8 million sales and 2.4 million purchase records) into one vendor-brand table of 10,692 rows with SQL CTEs and a logged Python script. Cleaned data types, missing values, and spacing, then added gross profit, margin, and stock turnover. Explored 8,565 profitable, sold records and compared groups with confidence intervals and a t-test.</dd>
+            <dt>Result</dt><dd>The top 10 vendors make up 65.69% of purchase dollars, about $2.71M is tied up in unsold stock, and 198 low-sales, high-margin brands may need a pricing or promotion review. Top-selling records average a 31.2% margin versus 41.6% for the lowest-selling group (p &lt; 0.001).</dd>
+            <dt>Limits</dt><dd>One year of data, and loss-making or unsold items were removed before most analyses. The bulk-purchase comparison mixes different products, so it shows a pattern, not proof.</dd>
+          </dl>
+          <div class="links"><a href="https://github.com/rominasharifi/Vendor-Performance-Analysis">View on GitHub &rarr;</a></div>
+        </article>
+
+        <article class="case">
+          <header>
+            <h3>ZIP-Level Customer Growth Prediction</h3>
+            <div class="tag">T-SQL &middot; Dynamic SQL &middot; SSAS &middot; SSRS &middot; Excel &middot; BCIT COMP 2854 coursework</div>
+          </header>
+          <dl>
+            <dt>Problem</dt><dd>Which ZIP codes will order more next year than this year? Predicting growth could help decide where to focus marketing.</dd>
+            <dt>My role</dt><dd>Built the whole pipeline on the SQLBook database: features, model, evaluation, data mart, cube, and report.</dd>
+            <dt>Process</dt><dd>Built customer-history features from earlier years with a dynamic-SQL <code>PIVOT</code>, trained a lookup-table model on 2013 and 2014, and tested it on 2015. Added a state-aware version of the model, loaded the predictions into a star schema (1 fact and 3 dimension tables), built an SSAS cube on it, and created an SSRS performance report.</dd>
+            <dt>Result</dt><dd>7,385 ZIP codes scored: 61.7% accuracy, 20.1% precision and 53.6% recall for growth. Only 1,089 ZIP codes actually grew, so accuracy alone was misleading, and the model flagged many false positives.</dd>
+            <dt>Learning</dt><dd>With uneven classes, precision and recall tell the real story: an always-no-growth rule would be right 85.25% of the time, so my model did not beat that baseline on accuracy. Next I would add more features and tune the model for precision.</dd>
+          </dl>
+          <div class="links"><a href="https://github.com/rominasharifi/SQLBook-ZIP-Growth-Prediction">View on GitHub &rarr;</a></div>
+        </article>
+
+        <article class="case">
+          <header>
+            <h3>SQLBook Sales and Customer Analytics</h3>
+            <div class="tag">T-SQL &middot; SQL Server &middot; Excel &middot; BCIT COMP 2854 coursework</div>
+          </header>
+          <dl>
+            <dt>Problem</dt><dd>A retail orders database (2009 to 2015) had broken relationships between tables, and the business questions needed reliable joins, rankings, and trends.</dd>
+            <dt>My role</dt><dd>Wrote and documented every query and function, with a stated goal for each.</dd>
+            <dt>Process</dt><dd>Compared order value, revenue, and customer return behavior across 2012 to 2015 with CTEs and window functions. Found orphaned records across 7 table relationships, removed them, and added primary and foreign keys. Wrote 10 parameterized functions for ZIP-code demographics and customer activity, plus binomial-probability and z-score functions. Built a subscriber-tenure lookup model and checked it with a 10-group value chart.</dd>
+            <dt>Result</dt><dd>Average web-channel order value rose from $79 in 2012 to $102 in 2015. The tenure model was scored on about 1.29 million subscribers. Also exported 2,000 high-vacancy ZIP codes to a KML file for map display.</dd>
+          </dl>
+          <div class="links"><a href="https://github.com/rominasharifi/SQLBook-Sales-Analytics">View on GitHub &rarr;</a></div>
+        </article>
+
+        <article class="case">
+          <header>
+            <h3>Membership workflow automation</h3>
+            <div class="tag">Surfrider Foundation Netherlands &middot; HubSpot &middot; Zapier &middot; Make &middot; Stripe &middot; Google Sheets</div>
+          </header>
+          <dl>
+            <dt>Problem</dt><dd>Member sign-ups, payments, and cancellations needed manual follow-up.</dd>
+            <dt>My role</dt><dd>Web developer: designed the workflow logic and wrote the documentation.</dd>
+            <dt>Process</dt><dd>Automated form capture, contact creation, status updates, emails, payment reminders, and Google Sheets logging.</dd>
+            <dt>Result</dt><dd>5 workflows designed (onboarding, payment reminder, payment confirmation, cancellation, membership number assignment), with written notes and a video walkthrough for all 5.</dd>
+          </dl>
+        </article>
+
+        <article class="case">
+          <header>
+            <h3>Used Car Price Prediction</h3>
+            <div class="tag">Python &middot; Pandas &middot; Scikit-learn &middot; XGBoost &middot; Team of 5</div>
+          </header>
+          <dl>
+            <dt>Problem</dt><dd>Used car prices vary widely, and buyers and sellers need fair price estimates. The data had missing values, high-cardinality fields, and outliers.</dd>
+            <dt>My role</dt><dd>Data exploration and preprocessing together with a teammate, and I presented those sections in the final class presentation.</dd>
+            <dt>Process</dt><dd>Filled missing values with an "Unknown" category, combined brand and model into one feature, and removed mileage outliers with the IQR method per model year. The team then compared Linear Regression and XGBoost with 5-fold cross-validation and tuned XGBoost with randomized and grid search.</dd>
+            <dt>Result</dt><dd>188,533 listings prepared for modeling; 4,666 mileage outliers removed (183,867 rows kept).</dd>
+          </dl>
+          <div class="links"><a href="https://github.com/rominasharifi/UsedCarPricePrediction">View on GitHub &rarr;</a></div>
+        </article>
+
+        <article class="case">
+          <header>
+            <h3>Layoffs: SQL Cleaning and Analysis</h3>
+            <div class="tag">MySQL &middot; CTEs &middot; Window functions &middot; Guided practice project</div>
+          </header>
+          <dl>
+            <dt>Problem</dt><dd>A global layoffs dataset had duplicates, inconsistent labels, text dates, and missing values, so it could not be analyzed reliably.</dd>
+            <dt>My role</dt><dd>Recreated and practiced a public tutorial project on my own in MySQL Workbench.</dd>
+            <dt>Process</dt><dd>Removed duplicates with <code>ROW_NUMBER()</code>, standardized company, industry, and country values, converted dates, and filled missing industries with self joins. Then built analysis queries: totals by company, industry, country, year, and month, rolling monthly totals, and top companies per year with <code>DENSE_RANK()</code>.</dd>
+            <dt>Result</dt><dd>2,361 records cleaned: 5 duplicates removed and 3 missing industry values recovered.</dd>
+            <dt>Learning</dt><dd>How to approach a real-world dataset with SQL, and how joins and window functions help find and fix data quality problems.</dd>
+          </dl>
+          <div class="links">
+            <a href="https://github.com/rominasharifi/SQL-Layoffs-Data-Cleaning">Cleaning on GitHub &rarr;</a>
+            <a href="https://github.com/rominasharifi/SQL-Layoffs-Data-Analysis">Analysis on GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <article class="case">
+          <header>
+            <h3>Breast Cancer Classification</h3>
+            <div class="tag">Python &middot; Scikit-learn &middot; SVM &middot; Individual project</div>
+          </header>
+          <dl>
+            <dt>Problem</dt><dd>Classify tumors as malignant or benign from 30 measurements per record (569 records).</dd>
+            <dt>My role</dt><dd>Everything: exploration, scaling, modeling, tuning, and evaluation.</dd>
+            <dt>Process</dt><dd>Trained a baseline SVM, applied min-max feature scaling, then tuned hyperparameters with 5-fold cross-validated GridSearchCV (16 combinations).</dd>
+            <dt>Result</dt><dd>Feature scaling raised test accuracy from 94% to 96%. The final model scored 96% accuracy and 0.96 weighted F1 on 114 held-out records, with 100% precision and 92% recall on malignant cases.</dd>
+            <dt>Next step</dt><dd>Fit the scaler on training data only and compare against other classifiers.</dd>
+          </dl>
+          <div class="links"><a href="https://github.com/rominasharifi/BreastCancerClassification">View on GitHub &rarr;</a></div>
+        </article>
+
+      </div>
+
+      <div class="more">
+        <article class="card">
+          <div>
+            <h3>Astro Event Hub</h3>
+            <div class="tag">React &middot; Node.js &middot; Express &middot; MySQL &middot; Socket.io &middot; Capstone</div>
+          </div>
+          <ul>
+            <li>Full-stack web application with event recommendations based on user preferences and activity.</li>
+            <li>Real-time chat with Socket.io.</li>
+            <li>Contributed to system design, testing, and technical documentation.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>E-Commerce Mobile App Design</h3>
+            <div class="tag">Figma &middot; Team of 2 &middot; MSc User Interface Design course</div>
+          </div>
+          <ul>
+            <li>Designed the mobile screens: introduction, onboarding, registration, home, product page, wishlist, profile, cart, and checkout.</li>
+            <li>Linked the screens into an interactive prototype.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="job">
+        <h3>Web Developer, Surfrider Foundation Netherlands</h3>
+        <div class="meta">Remote &middot; Feb 2026 to present</div>
+        <ul>
+          <li>Designed 5 automated member workflows (onboarding, payment reminder, payment confirmation, cancellation, and membership number assignment) using HubSpot, Zapier, Make, and Google Sheets.</li>
+          <li>Documented the membership system with written process notes and a video walkthrough covering all 5 workflows.</li>
+          <li>Maintain content, partner logos, and links across 3 core membership pages and other site pages.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Math Tutor, United for Literacy</h3>
+        <div class="meta">Britannia Secondary, Vancouver &middot; Jan 2025 to Jan 2026</div>
+        <ul>
+          <li>Tutored 2 students one-on-one and assisted about 15 students in group after-school classes.</li>
+          <li>About 80% of the students I worked with showed improvement.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Research Assistant, Fairleigh Dickinson University</h3>
+        <div class="meta">Vancouver &middot; Nov 2023 to Mar 2024</div>
+        <ul>
+          <li>Reviewed research papers on semantic segmentation and 3D hand pose estimation for a computer vision and machine learning project, and presented findings in team meetings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="edu" id="education">
+      <h2>Education</h2>
+      <p><strong>MSc in Applied Computer Science</strong>, Fairleigh Dickinson University<br><span class="meta">May 2023 to Apr 2025 &middot; GPA 3.80/4.00</span></p>
+      <p><strong>BSc in Electrical Engineering</strong>, University of Tabriz<br><span class="meta">Sept 2017 to Apr 2021 &middot; GPA 3.32/4.00</span></p>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>I am open to data analyst roles, hybrid or remote, in the Vancouver area. The best way to reach me is by email.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:rominasharifi1999@gmail.com">rominasharifi1999@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/romina-sharifi/">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/rominasharifi">GitHub</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Romina Sharifi</div>
+</footer>
+
+</body>
+</html>
